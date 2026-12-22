@@ -10,14 +10,17 @@ Le dataset réel FB15k-237 est chargé avec PyKEEN et ses partitions officielles
 
 Importer et exécuter exactement les deux notebooks de `notebooks/` avec Internet activé : `01_train_transe.ipynb`, puis `02_train_rotate.ipynb`. Ils utilisent le même dataset/seed et exportent mappings, modèle, embeddings, historique et métadonnées dans `/kaggle/working/{transe,rotate}`. Copier le contenu dans `artifacts/transe/` et `artifacts/rotate/`. Ne pas utiliser l’application avant d’avoir généré ces artefacts. Les résultats ne sont pas préremplis.
 
-Installation locale :
+Installation locale sous Windows (PowerShell) :
 
-```bash
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-pip install -r requirements.txt
+```powershell
+python -m venv --system-site-packages .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install pykeen pytest
+$env:PYSTOW_HOME = Join-Path (Get-Location) ".pystow"
 streamlit run app/app.py
 ```
+
+Le venv réutilise les bibliothèques scientifiques déjà présentes sur la machine, notamment PyTorch, afin d’éviter une seconde copie volumineuse. `.pystow` conserve les fichiers et le cache PyKEEN dans le projet, où l’application a les droits d’écriture.
 
 Les pages multipages Streamlit sont Link Prediction et Question Answering. La page QA formule une question à partir d’une entité et d’une relation choisies, puis classe les réponses possibles. Elle ne comprend pas encore les questions libres en français. La similarité cosinus est fournie par un service réutilisable, mais son interface utilisateur n’est pas encore branchée. Les scores affichés sont des scores bruts PyKEEN et ne sont pas des probabilités. L’inférence charge les modèles sérialisés, elle ne réentraîne rien.
 
