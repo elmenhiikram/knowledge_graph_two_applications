@@ -1,0 +1,1 @@
+FB15k-237 est téléchargé par PyKEEN depuis sa source de dataset publique. Les notebooks utilisent directement les découpages officiels train/validation/test. Aucun fichier de données n’est versionné ici.
